@@ -20,6 +20,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          timeout: 60000
           server-dir: ./
           dangerous-clean-slate: false
           exclude: |
@@ -39,4 +41,8 @@ jobs:
             **/public/storage
             **/public/hot
             **/public/.htaccess
+            **/public/images/**
+            **/public/sounds/**
+            **/public/favicon.*
+            **/template berkas/**
             **/tests/**
