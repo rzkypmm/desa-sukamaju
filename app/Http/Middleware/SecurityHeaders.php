@@ -21,7 +21,7 @@ class SecurityHeaders
         // Izinkan sumber eksternal yang legitimate: Google Fonts, Font Awesome CDN, dll
         // Sesuaikan dengan dependency proyek Anda.
         $csp = "default-src 'self'; "
-            . "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; "
+            . "script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; "
             . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; "
             . "img-src 'self' data: https: blob:; "
             . "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; "
