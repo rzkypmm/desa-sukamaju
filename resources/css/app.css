@@ -1,0 +1,1469 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   DARK MODE COMPREHENSIVE DESIGN SYSTEM
+   Toggle by adding/removing class="dark" on <html>
+   ============================================================ */
+
+/* ---- Dark mode theme toggle button ---- */
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    background: transparent;
+    flex-shrink: 0;
+}
+.theme-toggle-btn:hover {
+    transform: scale(1.08);
+}
+.theme-toggle-btn .icon-sun,
+.theme-toggle-btn .icon-moon {
+    transition: opacity 0.2s, transform 0.3s;
+    position: absolute;
+}
+.theme-toggle-btn .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle-btn .icon-sun  { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+html.dark .theme-toggle-btn .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+html.dark .theme-toggle-btn .icon-sun  { opacity: 1; transform: rotate(0deg) scale(1); color: #fbbf24 !important; }
+
+/* ---- Scrollbar dark ---- */
+html.dark ::-webkit-scrollbar-track { background: #0f172a !important; }
+html.dark ::-webkit-scrollbar-thumb { background: #334155 !important; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #475569 !important; }
+
+/* ---- Global body dark ---- */
+html.dark body {
+    background-color: #0b1120 !important;
+    color: #f1f5f9 !important;
+}
+
+/* ---- Navbar & Header dark ---- */
+html.dark #main-nav,
+html.dark #citizen-nav {
+    background: rgba(11, 17, 32, 0.95) !important;
+    border-color: #1e293b !important;
+    backdrop-filter: blur(12px) !important;
+}
+html.dark #main-nav .nav-link,
+html.dark #citizen-nav a {
+    color: #cbd5e1 !important;
+}
+html.dark #main-nav .nav-link:hover,
+html.dark #citizen-nav a:hover {
+    color: #34d399 !important;
+    background: rgba(16, 185, 129, 0.15) !important;
+}
+html.dark #citizen-nav a.bg-emerald-50 {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #34d399 !important;
+}
+html.dark #main-nav span.text-slate-900,
+html.dark #citizen-nav span.text-slate-900 {
+    color: #f8fafc !important;
+}
+html.dark #main-nav span.text-slate-500,
+html.dark #citizen-nav span.text-slate-400,
+html.dark #citizen-nav span.text-slate-600 {
+    color: #94a3b8 !important;
+}
+html.dark #mobile-menu {
+    background: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark #mobile-menu a {
+    color: #cbd5e1 !important;
+}
+html.dark #mobile-menu a:hover {
+    background: #1e293b !important;
+    color: #34d399 !important;
+}
+
+/* ---- Citizen Mobile Menu dark ---- */
+html.dark #citizen-mobile-menu {
+    background: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark #citizen-mobile-menu a {
+    color: #cbd5e1 !important;
+}
+html.dark #citizen-mobile-menu a:hover {
+    background: #1e293b !important;
+    color: #34d399 !important;
+}
+html.dark #citizen-mobile-menu a.bg-emerald-50 {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #34d399 !important;
+}
+html.dark #citizen-mobile-menu .border-slate-100 {
+    border-color: #1e293b !important;
+}
+
+/* ---- Admin Sidebar Overlay dark ---- */
+html.dark #admin-sidebar-overlay {
+    background: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* ---- Dropdown Menus & Panels dark ---- */
+html.dark #user-menu,
+html.dark #notif-panel {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5) !important;
+}
+html.dark #user-menu .bg-slate-50,
+html.dark #notif-panel .bg-slate-50 {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.dark #user-menu p.text-slate-900,
+html.dark #notif-panel span.text-slate-900,
+html.dark #notif-panel p.text-slate-900 {
+    color: #f8fafc !important;
+}
+html.dark #user-menu a.text-slate-700 {
+    color: #cbd5e1 !important;
+}
+html.dark #user-menu a.text-slate-700:hover,
+html.dark .notif-item:hover {
+    background: #0f172a !important;
+}
+html.dark .notif-item {
+    border-color: #334155 !important;
+}
+html.dark .notif-item p.text-slate-600,
+html.dark .notif-item p.text-slate-500 {
+    color: #94a3b8 !important;
+}
+html.dark #user-menu .border-slate-100,
+html.dark #notif-panel .border-slate-100 {
+    border-color: #334155 !important;
+}
+
+/* ---- Surface & Card dark ---- */
+html.dark .bg-white {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/80 {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.dark .bg-slate-100 {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-100,
+html.dark .border-slate-300 {
+    border-color: #334155 !important;
+}
+
+/* ---- PUBLIC SECTIONS: bg-slate-50/70 (Tailwind opacity) not caught above ---- */
+html.dark section {
+    background-color: #0b1120 !important;
+    border-color: #1e293b !important;
+}
+/* White sections get slightly lighter shade */
+html.dark section.bg-white {
+    background-color: #0f172a !important;
+}
+/* Slate-tinted sections (APBDes, cara-kerja) */
+html.dark section[class*="bg-slate-50"] {
+    background-color: #0b1120 !important;
+}
+
+/* ---- Public section headings & text ---- */
+html.dark section h2.text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark section p.text-slate-500,
+html.dark section p.text-slate-600 {
+    color: #64748b !important;
+}
+html.dark section p.text-emerald-700,
+html.dark section .text-emerald-700 {
+    color: #34d399 !important;
+}
+
+/* ---- Public service letter cards (bg-slate-50/70) ---- */
+html.dark section div[class*="bg-slate-50"] {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark section div.bg-white {
+    background-color: #1e293b !important;
+    border-color: #1e293b !important;
+}
+html.dark section h3.text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark section h4.text-slate-800 {
+    color: #e2e8f0 !important;
+}
+html.dark section p.text-slate-800 {
+    color: #e2e8f0 !important;
+}
+
+/* ---- Dokumen persyaratan box inside letter cards ---- */
+html.dark section .bg-white.p-3\.5 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark section .bg-white.p-3\.5 p.text-slate-800 {
+    color: #e2e8f0 !important;
+}
+html.dark section .bg-white.p-3\.5 p.text-slate-600 {
+    color: #94a3b8 !important;
+}
+
+/* ---- Letter card badge "Prosedur: 1 Hari Kerja" ---- */
+html.dark section span.bg-emerald-100.text-emerald-800 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+}
+
+/* ---- APBDes public section: overview card & dana items ---- */
+html.dark #apbdes .bg-white {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark #apbdes .bg-slate-50 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark #apbdes p.text-slate-900,
+html.dark #apbdes p.text-2xl,
+html.dark #apbdes p.text-xl {
+    color: #f1f5f9 !important;
+}
+html.dark #apbdes p.text-slate-400,
+html.dark #apbdes span.text-slate-400 {
+    color: #475569 !important;
+}
+html.dark #apbdes span.text-slate-800 {
+    color: #e2e8f0 !important;
+}
+html.dark #apbdes span.text-slate-600 {
+    color: #94a3b8 !important;
+}
+/* APBDes percentage badge */
+html.dark #apbdes span.text-emerald-800.bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+/* APBDes total badge */
+html.dark #apbdes span.bg-emerald-50.text-emerald-800 {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+/* APBDes chart legend */
+html.dark #apbdes span.text-slate-600 {
+    color: #94a3b8 !important;
+}
+html.dark #apbdes span.font-black.text-slate-900 {
+    color: #f1f5f9 !important;
+}
+/* APBDes progress bar track */
+html.dark #apbdes .bg-slate-100.rounded-full {
+    background-color: #1e293b !important;
+}
+/* APBDes chart: card border */
+html.dark #apbdes .border-slate-100 {
+    border-color: #1e293b !important;
+}
+html.dark #apbdes .text-emerald-700 {
+    color: #34d399 !important;
+}
+
+/* ---- Profil section cards ---- */
+html.dark #profil .bg-white {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark #profil .bg-emerald-100,
+html.dark #profil .bg-amber-100,
+html.dark #profil .bg-blue-100 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+}
+html.dark #profil h3.text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark #profil p.text-slate-600 {
+    color: #94a3b8 !important;
+}
+
+/* ---- Cara kerja (alur) section ---- */
+html.dark #cara-kerja .bg-white {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark #cara-kerja h3 {
+    color: #f1f5f9 !important;
+}
+html.dark #cara-kerja p.text-slate-600,
+html.dark #cara-kerja p.text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+/* ---- Cek Status section ---- */
+html.dark #cek-status .bg-white {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark #cek-status .bg-slate-50 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+
+/* ---- Berita/Kegiatan cards ---- */
+html.dark #berita .bg-white {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark #berita h3.text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark #berita p.text-slate-500,
+html.dark #berita p.text-slate-600 {
+    color: #94a3b8 !important;
+}
+
+/* ---- Perangkat / Officials section ---- */
+html.dark #perangkat .bg-white {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark #perangkat h3.text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark #perangkat p.text-slate-600,
+html.dark #perangkat p.text-slate-500 {
+    color: #94a3b8 !important;
+}
+html.dark #perangkat .bg-slate-100 {
+    background-color: #0f172a !important;
+}
+
+/* ---- Layanan section ---- */
+html.dark #layanan .bg-white {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+
+
+/* ---- Typography dark ---- */
+html.dark .text-slate-900 {
+    color: #f8fafc !important;
+}
+html.dark .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+html.dark .text-slate-700 {
+    color: #cbd5e1 !important;
+}
+html.dark .text-slate-600 {
+    color: #94a3b8 !important;
+}
+html.dark .text-slate-500 {
+    color: #94a3b8 !important;
+}
+html.dark .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+/* ---- Form Inputs (input, select, textarea) dark ---- */
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark input[type="tel"],
+html.dark input[type="date"],
+html.dark input[type="datetime-local"],
+html.dark input[type="search"],
+html.dark select,
+html.dark textarea {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #64748b !important;
+}
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+    outline: none !important;
+}
+
+/* ---- Colored containers & highlights dark ---- */
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/40,
+html.dark .bg-amber-50\/50,
+html.dark .bg-amber-50\/80 {
+    background-color: rgba(245, 158, 11, 0.12) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+}
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/40,
+html.dark .bg-emerald-50\/50,
+html.dark .bg-emerald-50\/80 {
+    background-color: rgba(16, 185, 129, 0.12) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/40,
+html.dark .bg-rose-50\/80 {
+    background-color: rgba(244, 63, 94, 0.12) !important;
+    border-color: rgba(244, 63, 94, 0.3) !important;
+}
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/40 {
+    background-color: rgba(59, 130, 246, 0.12) !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+}
+html.dark .bg-purple-50,
+html.dark .bg-purple-50\/40 {
+    background-color: rgba(168, 85, 247, 0.12) !important;
+    border-color: rgba(168, 85, 247, 0.3) !important;
+}
+
+/* ---- Text colors in colored alerts dark ---- */
+html.dark .text-emerald-800,
+html.dark .text-emerald-700,
+html.dark .text-emerald-950 {
+    color: #6ee7b7 !important;
+}
+html.dark .text-emerald-600 {
+    color: #34d399 !important;
+}
+html.dark .text-amber-800,
+html.dark .text-amber-700,
+html.dark .text-amber-900 {
+    color: #fde047 !important;
+}
+html.dark .text-rose-800,
+html.dark .text-rose-700,
+html.dark .text-rose-900 {
+    color: #fda4af !important;
+}
+html.dark .text-blue-800,
+html.dark .text-blue-700 {
+    color: #93c5fd !important;
+}
+
+/* ---- Badges & Chips dark ---- */
+html.dark .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+}
+html.dark .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.2) !important;
+    color: #fde047 !important;
+}
+html.dark .bg-rose-100 {
+    background-color: rgba(244, 63, 94, 0.2) !important;
+    color: #fda4af !important;
+}
+html.dark .bg-blue-100 {
+    background-color: rgba(59, 130, 246, 0.2) !important;
+    color: #93c5fd !important;
+}
+html.dark .bg-purple-100 {
+    background-color: rgba(168, 85, 247, 0.2) !important;
+    color: #d8b4fe !important;
+}
+
+/* ---- Table styling dark ---- */
+html.dark thead.bg-slate-50 {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.dark thead th {
+    color: #94a3b8 !important;
+}
+html.dark tbody tr {
+    border-color: #334155 !important;
+}
+html.dark tbody tr:hover {
+    background-color: #0f172a !important;
+}
+
+/* ---- Modal dark styling ---- */
+html.dark #request-modal .bg-white {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.dark #request-modal .bg-slate-50 {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+html.dark #request-modal label.border-slate-200 {
+    border-color: #334155 !important;
+    background-color: #1e293b !important;
+}
+html.dark #request-modal label.border-slate-200:hover {
+    border-color: #10b981 !important;
+    background-color: rgba(16, 185, 129, 0.1) !important;
+}
+html.dark #request-modal #modal-steps-container {
+    background-color: #0f172a !important;
+}
+
+/* ---- Chatbot dark styling ---- */
+html.dark #chatbot-panel {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.dark #cb-messages {
+    background-color: #0b1120 !important;
+}
+html.dark .cb-bot-msg {
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+}
+html.dark #cb-chips {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.dark .cb-chip {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+    color: #6ee7b7 !important;
+}
+html.dark .cb-chip:hover {
+    background-color: rgba(16, 185, 129, 0.25) !important;
+    color: #a7f3d0 !important;
+}
+html.dark #cb-input-area {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.dark #cb-input {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* ---- SweetAlert2 Popups dark ---- */
+html.dark .swal2-popup {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+}
+html.dark .swal2-title {
+    color: #f8fafc !important;
+}
+html.dark .swal2-html-container {
+    color: #cbd5e1 !important;
+}
+
+/* ---- Print Preview isolation (Always Clean White Paper) ---- */
+@media print {
+    html.dark body,
+    html.dark .surat-container {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+}
+
+/* ============================================================
+   ADMIN PANEL DARK MODE — TARGETED OVERRIDES
+   Prevents global rules from causing unreadable UI in admin
+   ============================================================ */
+
+/* ---- Admin layout main background ---- */
+html.dark .flex.min-h-screen {
+    background-color: #0b1120 !important;
+}
+
+/* ---- Admin Topbar Header ---- */
+html.dark header.bg-white {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark header .text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark header .text-slate-700 {
+    color: #cbd5e1 !important;
+}
+html.dark header .border-slate-300 {
+    border-color: #334155 !important;
+}
+html.dark header .border-slate-200 {
+    border-color: #1e293b !important;
+}
+/* Web Publik link */
+html.dark header a.border-slate-300 {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+html.dark header a.border-slate-300:hover {
+    background-color: #334155 !important;
+}
+/* Topbar divider */
+html.dark header .bg-slate-200 {
+    background-color: #1e293b !important;
+}
+/* Theme toggle button in topbar */
+html.dark header .theme-toggle-btn {
+    color: #94a3b8 !important;
+    border-color: #334155 !important;
+}
+html.dark header .theme-toggle-btn:hover {
+    color: #34d399 !important;
+    background-color: #1e293b !important;
+}
+
+/* ---- Admin Profile Button in Topbar ---- */
+html.dark #btn-admin-profile {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+html.dark #btn-admin-profile:hover {
+    background-color: #334155 !important;
+}
+html.dark #btn-admin-profile .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+/* Role badge inside topbar profile button — keep colors readable */
+html.dark #btn-admin-profile .bg-purple-100 {
+    background-color: rgba(168, 85, 247, 0.25) !important;
+    color: #d8b4fe !important;
+}
+html.dark #btn-admin-profile .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+}
+html.dark #btn-admin-profile .text-purple-800 {
+    color: #d8b4fe !important;
+}
+html.dark #btn-admin-profile .text-emerald-800 {
+    color: #6ee7b7 !important;
+}
+html.dark #btn-admin-profile .text-slate-400 {
+    color: #64748b !important;
+}
+
+/* ---- Admin Profile Dropdown Menu ---- */
+html.dark #dropdown-admin-profile {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6) !important;
+}
+html.dark #dropdown-admin-profile .bg-slate-50\/70,
+html.dark #dropdown-admin-profile .bg-slate-50 {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+html.dark #dropdown-admin-profile .border-slate-100 {
+    border-color: #334155 !important;
+}
+html.dark #dropdown-admin-profile .text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark #dropdown-admin-profile .text-slate-500 {
+    color: #64748b !important;
+}
+html.dark #dropdown-admin-profile .text-emerald-700 {
+    color: #34d399 !important;
+}
+/* Profile settings button */
+html.dark #dropdown-admin-profile button.text-slate-700 {
+    color: #cbd5e1 !important;
+}
+html.dark #dropdown-admin-profile button.text-slate-700:hover {
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+}
+/* Logout button */
+html.dark #dropdown-admin-profile button.text-rose-600 {
+    color: #f87171 !important;
+}
+html.dark #dropdown-admin-profile button.text-rose-600:hover {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* ---- Admin Main Content Area ---- */
+html.dark main {
+    background-color: #0b1120 !important;
+}
+
+/* ---- Admin Alert banners (success / error) ---- */
+html.dark .bg-emerald-50.border-emerald-200 {
+    background-color: rgba(16, 185, 129, 0.12) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+html.dark .bg-emerald-50.border-emerald-200 .text-emerald-800 {
+    color: #6ee7b7 !important;
+}
+html.dark .bg-rose-50.border-rose-200 {
+    background-color: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+}
+html.dark .bg-rose-50.border-rose-200 .text-rose-800 {
+    color: #fca5a5 !important;
+}
+
+/* ---- Admin Cards & Panels ---- */
+html.dark .rounded-2xl.bg-white,
+html.dark .rounded-2xl.border.border-slate-200.bg-white,
+html.dark .rounded-2xl.shadow-sm.bg-white {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark .rounded-2xl .border-b.border-slate-100,
+html.dark .rounded-2xl .border-b.border-slate-200,
+html.dark .rounded-2xl .border-t.border-slate-100,
+html.dark .rounded-2xl .border-t.border-slate-200 {
+    border-color: #1e293b !important;
+}
+html.dark .rounded-2xl .bg-slate-50\/50,
+html.dark .rounded-2xl .bg-slate-50\/70,
+html.dark .rounded-2xl .bg-slate-50 {
+    background-color: #0f172a !important;
+}
+html.dark .rounded-2xl .text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark .rounded-2xl .text-slate-700 {
+    color: #cbd5e1 !important;
+}
+html.dark .rounded-2xl .text-slate-500,
+html.dark .rounded-2xl .text-slate-400 {
+    color: #64748b !important;
+}
+
+/* ---- Admin stat/number badges (e.g., "10 Data") ---- */
+html.dark .bg-slate-100.text-slate-700 {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+}
+
+/* ---- Budget chart center text ---- */
+html.dark #chart-center-amount {
+    color: #f1f5f9 !important;
+}
+html.dark .text-slate-400.uppercase.tracking-wider {
+    color: #64748b !important;
+}
+
+/* ---- Dana items: progress bar track ---- */
+html.dark .bg-slate-200.rounded-full {
+    background-color: #1e293b !important;
+}
+
+/* ---- Budget item hover row ---- */
+html.dark .divide-y > div:hover,
+html.dark .hover\:bg-slate-50\/70:hover {
+    background-color: #0f172a !important;
+}
+
+/* ---- Budget legend items ---- */
+html.dark .bg-slate-50\/70.border.border-slate-100 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+
+/* ---- Admin Table (submissions, archive) ---- */
+html.dark thead.bg-slate-50 th {
+    background-color: #0f172a !important;
+    color: #64748b !important;
+    border-color: #1e293b !important;
+}
+html.dark tbody td {
+    color: #cbd5e1 !important;
+}
+html.dark tbody td.font-mono.font-bold,
+html.dark tbody td.font-bold {
+    color: #f1f5f9 !important;
+}
+html.dark tbody tr:hover td {
+    background-color: #0f172a !important;
+}
+html.dark tbody .divide-y,
+html.dark .divide-y.divide-slate-100 > * {
+    border-color: #1e293b !important;
+}
+
+/* ---- Filter Status Tabs (submissions/archive) ---- */
+html.dark .border-b.border-slate-200.pb-3 {
+    border-color: #1e293b !important;
+}
+html.dark .bg-slate-100.hover\:bg-slate-200.text-slate-700 {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+}
+html.dark .bg-slate-100.hover\:bg-slate-200.text-slate-700:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* ---- Status Badge chips in tables & universal badge formatting ---- */
+table td span[class*="rounded"],
+table th span[class*="rounded"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+html.dark span.bg-purple-100.text-purple-800 {
+    background-color: rgba(168, 85, 247, 0.25) !important;
+    color: #d8b4fe !important;
+    border-color: rgba(168, 85, 247, 0.4) !important;
+}
+html.dark span.bg-emerald-50.text-emerald-800 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+html.dark span.bg-slate-200.text-slate-600 {
+    background-color: rgba(148, 163, 184, 0.2) !important;
+    color: #cbd5e1 !important;
+    border-color: rgba(148, 163, 184, 0.4) !important;
+}
+html.dark span.bg-slate-100.text-slate-500 {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+    border-color: #334155 !important;
+}
+html.dark span.bg-amber-100.text-amber-800 {
+    background-color: rgba(245, 158, 11, 0.2) !important;
+    color: #fde68a !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark span.bg-emerald-100.text-emerald-800 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html.dark span.bg-rose-100.text-rose-800 {
+    background-color: rgba(239, 68, 68, 0.2) !important;
+    color: #fca5a5 !important;
+    border-color: rgba(239, 68, 68, 0.35) !important;
+}
+html.dark span.bg-blue-100.text-blue-800 {
+    background-color: rgba(59, 130, 246, 0.2) !important;
+    color: #93c5fd !important;
+    border-color: rgba(59, 130, 246, 0.35) !important;
+}
+
+/* ---- Admin Search Input ---- */
+html.dark input.bg-slate-50\/50 {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* ---- Admin Pagination ---- */
+html.dark nav[aria-label="Pagination Navigation"] span,
+html.dark nav[aria-label="Pagination Navigation"] a {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #94a3b8 !important;
+}
+html.dark nav[aria-label="Pagination Navigation"] a:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* ---- Admin Action Buttons in tables ---- */
+html.dark a.bg-emerald-800,
+html.dark button.bg-emerald-800 {
+    background-color: #065f46 !important;
+}
+html.dark a.bg-emerald-800:hover,
+html.dark button.bg-emerald-800:hover {
+    background-color: #064e3b !important;
+}
+
+/* ---- Admin inline action buttons (Edit / Hapus) ---- */
+html.dark button.bg-slate-100.hover\:bg-emerald-100 {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+    border-color: #334155 !important;
+}
+html.dark button.bg-slate-100.hover\:bg-emerald-100:hover {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #6ee7b7 !important;
+}
+html.dark button.bg-slate-100.hover\:bg-rose-100 {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+}
+html.dark button.bg-slate-100.hover\:bg-rose-100:hover {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    color: #f87171 !important;
+}
+
+/* ---- Admin Form inputs in panels ---- */
+html.dark .rounded-2xl input[type="text"],
+html.dark .rounded-2xl input[type="email"],
+html.dark .rounded-2xl input[type="password"],
+html.dark .rounded-2xl input[type="number"],
+html.dark .rounded-2xl select,
+html.dark .rounded-2xl textarea {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+html.dark .rounded-2xl input::placeholder,
+html.dark .rounded-2xl textarea::placeholder {
+    color: #475569 !important;
+}
+html.dark .rounded-2xl input:focus,
+html.dark .rounded-2xl select:focus,
+html.dark .rounded-2xl textarea:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+    background-color: #131f35 !important;
+}
+
+/* Budget form: "Rp" prefix label & live percentage box */
+html.dark #live-percentage-badge {
+    color: #6ee7b7 !important;
+}
+html.dark .bg-emerald-50\/70.border-emerald-200 {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+/* ---- Admin Modals (Budget Edit, Settings, Profile) ---- */
+html.dark #modal-edit-item > div,
+html.dark #modal-settings > div,
+html.dark #modal-admin-profile > div {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark #modal-edit-item .bg-slate-50\/60,
+html.dark #modal-settings .bg-slate-50\/60,
+html.dark #modal-admin-profile .bg-slate-50\/70 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark #modal-edit-item .border-slate-100,
+html.dark #modal-settings .border-slate-100,
+html.dark #modal-admin-profile .border-slate-100 {
+    border-color: #1e293b !important;
+}
+html.dark #modal-edit-item .text-slate-900,
+html.dark #modal-settings .text-slate-900,
+html.dark #modal-admin-profile .text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark #modal-edit-item .text-slate-600,
+html.dark #modal-settings .text-slate-600,
+html.dark #modal-admin-profile .text-slate-600 {
+    color: #94a3b8 !important;
+}
+html.dark #modal-edit-item .text-slate-400,
+html.dark #modal-settings .text-slate-400,
+html.dark #modal-admin-profile .text-slate-400 {
+    color: #64748b !important;
+}
+/* Modal close button */
+html.dark #modal-edit-item button.bg-white,
+html.dark #modal-settings button.bg-white,
+html.dark #modal-admin-profile button.bg-white {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #94a3b8 !important;
+}
+html.dark #modal-edit-item button.bg-white:hover,
+html.dark #modal-settings button.bg-white:hover,
+html.dark #modal-admin-profile button.bg-white:hover {
+    background-color: #334155 !important;
+}
+/* Modal cancel button */
+html.dark #modal-edit-item button.text-slate-600.bg-white,
+html.dark #modal-settings button.text-slate-600.bg-white,
+html.dark #modal-admin-profile button.text-slate-600.bg-white {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #94a3b8 !important;
+}
+html.dark #modal-edit-item button.text-slate-600.bg-white:hover,
+html.dark #modal-settings button.text-slate-600.bg-white:hover,
+html.dark #modal-admin-profile button.text-slate-600.bg-white:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+/* Profile modal avatar section */
+html.dark #modal-admin-profile .bg-slate-50.border-slate-200\/80 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark #modal-admin-profile .text-slate-800 {
+    color: #e2e8f0 !important;
+}
+html.dark #modal-admin-profile label.text-slate-600,
+html.dark #modal-admin-profile label.text-\[11px\] {
+    color: #94a3b8 !important;
+}
+/* Avatar upload button */
+html.dark #modal-admin-profile button.bg-white.hover\:bg-slate-100 {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+html.dark #modal-admin-profile button.bg-white.hover\:bg-slate-100:hover {
+    background-color: #334155 !important;
+}
+/* Section header icons */
+html.dark #modal-admin-profile .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+}
+
+/* ---- Admin Amber "Buka Arsip" button ---- */
+html.dark a.bg-amber-50.text-amber-800 {
+    background-color: rgba(245, 158, 11, 0.12) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fde68a !important;
+}
+html.dark a.bg-amber-50.text-amber-800:hover {
+    background-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+/* ---- Budget header: inline badge ("ANGGARAN APBDes") ---- */
+html.dark .bg-emerald-50.text-emerald-800.border-emerald-200 {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+    color: #6ee7b7 !important;
+}
+
+/* ---- Budget "Lihat di Halaman Depan" button stays green ---- */
+html.dark a.bg-emerald-800.text-white {
+    background-color: #065f46 !important;
+    color: #ffffff !important;
+}
+
+/* ---- Budget settings modal "Ubah Tahun / Judul" button ---- */
+html.dark button.bg-slate-100.text-slate-700 {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #94a3b8 !important;
+}
+html.dark button.bg-slate-100.text-slate-700:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* ---- Budget info box at bottom of chart card ---- */
+html.dark .bg-slate-50.border-slate-200\/80 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+    color: #64748b !important;
+}
+
+/* ---- Chart.js border color fix for dark mode ---- */
+html.dark #budgetDonutChart {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* ---- Archive Filter bar ---- */
+html.dark form .bg-slate-50.rounded-2xl.border-slate-200 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark form input.bg-white {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+html.dark form input.bg-white::placeholder {
+    color: #475569 !important;
+}
+/* Reset filter button */
+html.dark a.bg-slate-200.text-slate-700 {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #94a3b8 !important;
+}
+html.dark a.bg-slate-200.text-slate-700:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+html.dark .bg-slate-200.hover\:bg-slate-300 {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+}
+html.dark .bg-slate-200.hover\:bg-slate-300:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* ---- Archive "Detail" action button (bg-slate-100) ---- */
+html.dark a.bg-slate-100.hover\:bg-slate-200.text-slate-700 {
+    background-color: #1e293b !important;
+    border: 1px solid #334155;
+    color: #94a3b8 !important;
+}
+html.dark a.bg-slate-100.hover\:bg-slate-200.text-slate-700:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+/* ---- Emerald mono text in archive table (nomor surat) ---- */
+html.dark td.text-emerald-800 {
+    color: #34d399 !important;
+}
+
+/* ---- Admin dashboard: ensure main area bg ---- */
+html.dark .flex-1.flex.flex-col.min-w-0 {
+    background-color: #0b1120 !important;
+}
+
+/* ============================================================
+   CITIZEN PORTAL DARK MODE OVERRIDES
+   ============================================================ */
+
+/* ---- Citizen Navbar ---- */
+html.dark #citizen-nav {
+    background: rgba(11, 17, 32, 0.97) !important;
+    border-color: #1e293b !important;
+}
+html.dark #citizen-nav .text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark #citizen-nav .text-slate-400 {
+    color: #475569 !important;
+}
+html.dark #citizen-nav .text-slate-600 {
+    color: #94a3b8 !important;
+}
+html.dark #citizen-nav .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+}
+html.dark #citizen-nav .text-emerald-800 {
+    color: #6ee7b7 !important;
+}
+/* Citizen theme toggle */
+html.dark #theme-toggle-citizen {
+    color: #94a3b8 !important;
+    border-color: #334155 !important;
+}
+html.dark #theme-toggle-citizen:hover {
+    color: #34d399 !important;
+    background-color: #1e293b !important;
+}
+
+/* ---- Citizen Help Page: Contact Cards ---- */
+html.dark .contact-card {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark .contact-card:hover {
+    border-color: #334155 !important;
+}
+html.dark .contact-card h3 {
+    color: #f1f5f9 !important;
+}
+html.dark .contact-card p {
+    color: #64748b !important;
+}
+/* Colored accent text on links stays readable */
+html.dark .contact-card a.text-blue-600 {
+    color: #60a5fa !important;
+}
+html.dark .contact-card a.text-emerald-600 {
+    color: #34d399 !important;
+}
+html.dark .contact-card a.text-amber-600 {
+    color: #fbbf24 !important;
+}
+
+/* ---- Citizen Help Page: FAQ Section ---- */
+html.dark .faq-answer {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+    color: #94a3b8 !important;
+}
+html.dark .faq-item {
+    border-color: #1e293b !important;
+    background-color: #131f35 !important;
+}
+html.dark .faq-item button {
+    color: #e2e8f0 !important;
+}
+html.dark .faq-item button:hover {
+    background-color: #0f172a !important;
+}
+
+/* ---- Citizen main content area ---- */
+html.dark main.min-h-\[calc\(100vh-160px\)\] {
+    background-color: #0b1120 !important;
+}
+
+/* ---- Citizen submissions page cards ---- */
+html.dark .rounded-2xl.bg-white.border.border-slate-200 {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+
+/* ---- Citizen footer ---- */
+html.dark footer.bg-slate-900 {
+    background-color: #0b1120 !important;
+    border-color: #1e293b !important;
+}
+
+/* ============================================================
+   CITIZEN SUBMISSION DETAIL PAGE DARK MODE
+   ============================================================ */
+
+/* Verified card gradient */
+html.dark .bg-gradient-to-br.from-emerald-50 {
+    background: linear-gradient(to bottom right, rgba(16,185,129,0.08), rgba(11,17,32,0.8)) !important;
+    border-color: rgba(16,185,129,0.4) !important;
+}
+html.dark .border-emerald-300 {
+    border-color: rgba(16,185,129,0.4) !important;
+}
+html.dark .border-emerald-100 {
+    border-color: rgba(16,185,129,0.2) !important;
+}
+html.dark .border-emerald-200 {
+    border-color: rgba(16,185,129,0.3) !important;
+}
+
+/* Verified info sub-cards (Nomor Surat, Tanggal, dsb) */
+html.dark .p-3.bg-white.rounded-xl.border-emerald-100 {
+    background-color: #0f172a !important;
+    border-color: rgba(16,185,129,0.2) !important;
+}
+html.dark .p-3.bg-white.rounded-xl .text-emerald-900,
+html.dark .p-3.bg-white.rounded-xl strong {
+    color: #6ee7b7 !important;
+}
+html.dark .p-3.bg-white.rounded-xl .text-slate-400 {
+    color: #475569 !important;
+}
+html.dark .p-3.bg-white.rounded-xl .text-slate-800 {
+    color: #e2e8f0 !important;
+}
+html.dark .p-3.bg-white.rounded-xl .text-slate-900 {
+    color: #e2e8f0 !important;
+}
+
+/* Catatan petugas box */
+html.dark .bg-emerald-50\/70.border-emerald-200 {
+    background-color: rgba(16,185,129,0.08) !important;
+    border-color: rgba(16,185,129,0.3) !important;
+}
+html.dark .bg-emerald-50\/70 .text-emerald-800 {
+    color: #6ee7b7 !important;
+}
+html.dark .bg-emerald-50\/70 .text-emerald-950 {
+    color: #a7f3d0 !important;
+}
+
+/* Surat Siap Diambil card */
+html.dark .bg-emerald-50\/80.border-emerald-300 {
+    background-color: rgba(16,185,129,0.06) !important;
+    border-color: rgba(16,185,129,0.35) !important;
+}
+html.dark .text-emerald-950 {
+    color: #a7f3d0 !important;
+}
+html.dark .text-emerald-800 {
+    color: #6ee7b7 !important;
+}
+
+/* Lokasi pengambilan box */
+html.dark .bg-white.p-3\.5.rounded-xl.border-emerald-200 {
+    background-color: #0f172a !important;
+    border-color: rgba(16,185,129,0.25) !important;
+}
+html.dark .bg-white.p-3\.5 .text-slate-800 {
+    color: #e2e8f0 !important;
+}
+html.dark .bg-white.p-3\.5 .text-slate-600 {
+    color: #94a3b8 !important;
+}
+html.dark .bg-white.p-3\.5 .border-slate-100 {
+    border-color: #1e293b !important;
+}
+html.dark .bg-white.p-3\.5 .text-\[11px\].text-slate-600 {
+    color: #64748b !important;
+}
+
+/* Timeline card */
+html.dark .bg-white.rounded-xl.border-slate-200 {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+html.dark .bg-white.rounded-xl .border-b.border-slate-100 {
+    border-color: #1e293b !important;
+}
+html.dark .bg-white.rounded-xl h2.text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark .bg-white.rounded-xl .text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark .bg-white.rounded-xl .text-slate-500 {
+    color: #64748b !important;
+}
+/* Progress bar track */
+html.dark .bg-slate-100.h-2.rounded-full {
+    background-color: #1e293b !important;
+}
+/* Timeline connector lines */
+html.dark .w-0\.5.bg-slate-200 {
+    background-color: #1e293b !important;
+}
+html.dark .w-0\.5.bg-emerald-300 {
+    background-color: rgba(16,185,129,0.4) !important;
+}
+/* Timeline step indicators (inactive) */
+html.dark .bg-slate-200.text-slate-500 {
+    background-color: #1e293b !important;
+    color: #475569 !important;
+}
+
+/* Informasi Permohonan card */
+html.dark .grid.grid-cols-1.sm\:grid-cols-2.gap-x-6 .text-slate-400 {
+    color: #475569 !important;
+}
+html.dark .grid.grid-cols-1.sm\:grid-cols-2.gap-x-6 .text-slate-900 {
+    color: #f1f5f9 !important;
+}
+html.dark .grid.grid-cols-1.sm\:grid-cols-2.gap-x-6 .text-slate-800 {
+    color: #e2e8f0 !important;
+}
+html.dark .grid.grid-cols-1.sm\:grid-cols-2.gap-x-6 .border-t.border-slate-100 {
+    border-color: #1e293b !important;
+}
+/* Alasan & Keperluan text box */
+html.dark .p-3.bg-slate-50.rounded-xl.border-slate-200 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+
+/* Dokumen lampiran boxes */
+html.dark .p-3.rounded-xl.border-slate-200.bg-slate-50 {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+html.dark .p-3.rounded-xl.border-slate-200.bg-slate-50 .text-slate-800 {
+    color: #e2e8f0 !important;
+}
+html.dark .p-3.rounded-xl.border-slate-200.bg-slate-50 .text-slate-500 {
+    color: #64748b !important;
+}
+
+/* RIGHT SIDEBAR cards */
+html.dark .bg-white.rounded-xl.border-slate-200.p-4 {
+    background-color: #131f35 !important;
+    border-color: #1e293b !important;
+}
+/* Sidebar summary grid */
+html.dark .divide-y.divide-slate-100 {
+    border-color: #1e293b !important;
+}
+html.dark .divide-y.divide-slate-100 > div {
+    border-color: #1e293b !important;
+}
+html.dark .text-slate-900.font-extrabold.text-xs {
+    color: #f1f5f9 !important;
+}
+
+/* Info Pelayanan box (blue) */
+html.dark .bg-blue-50.rounded-xl.border-blue-200 {
+    background-color: rgba(59,130,246,0.08) !important;
+    border-color: rgba(59,130,246,0.3) !important;
+}
+html.dark .bg-blue-50.rounded-xl .text-blue-900 {
+    color: #93c5fd !important;
+}
+html.dark .bg-blue-50.rounded-xl .text-blue-600 {
+    color: #60a5fa !important;
+}
+
+/* Reject note box */
+html.dark .bg-rose-50.rounded-xl.border-rose-200 {
+    background-color: rgba(244,63,94,0.08) !important;
+    border-color: rgba(244,63,94,0.3) !important;
+}
+html.dark .bg-rose-50.rounded-xl .text-rose-900 {
+    color: #fda4af !important;
+}
+html.dark .bg-rose-50.rounded-xl .text-rose-800 {
+    color: #fca5a5 !important;
+}
+
+/* Amber warning & notice cards (KTP physical doc requirements, alerts, etc.) */
+html.dark .bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.12) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark .border-amber-300,
+html.dark .border-amber-200 {
+    border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark .text-amber-950 {
+    color: #fde68a !important; /* amber-200 */
+}
+html.dark .text-amber-900 {
+    color: #fcd34d !important; /* amber-300 */
+}
+html.dark .text-amber-800 {
+    color: #fef08a !important; /* amber-200/light */
+}
+html.dark .text-amber-700 {
+    color: #fbbf24 !important; /* amber-400 */
+}
+
+/* Inner box inside amber notice in dark mode */
+html.dark .bg-amber-50 .bg-white\/90,
+html.dark .bg-amber-50 div[class*="bg-white"],
+html.dark #ktp-notice-docs,
+html.dark div[class*="bg-amber-50"] div[class*="bg-white"] {
+    background-color: #0f172a !important;
+    border-color: rgba(245, 158, 11, 0.25) !important;
+    color: #e2e8f0 !important;
+}
+html.dark div[class*="bg-amber"] div[class*="bg-white"] p,
+html.dark div[class*="bg-amber"] div[class*="bg-white"] ul,
+html.dark div[class*="bg-amber"] div[class*="bg-white"] li {
+    color: #cbd5e1 !important;
+}
+html.dark div[class*="bg-amber"] div[class*="bg-white"] strong,
+html.dark #ktp-notice-docs strong {
+    color: #ffffff !important;
+}
+html.dark div[class*="bg-amber"] div[class*="bg-white"] em,
+html.dark #ktp-notice-docs em {
+    color: #fde68a !important;
+}
+
+/* Back button */
+html.dark a.bg-slate-100.text-slate-800 {
+    background-color: #1e293b !important;
+    color: #94a3b8 !important;
+    border-color: #334155 !important;
+}
+html.dark a.bg-slate-100.text-slate-800:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}

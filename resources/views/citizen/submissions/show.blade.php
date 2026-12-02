@@ -1,0 +1,1 @@
+@include('citizen.submission-detail')
