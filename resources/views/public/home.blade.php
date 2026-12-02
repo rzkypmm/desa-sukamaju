@@ -187,9 +187,9 @@
         <!-- Kepala Desa (Featured Utama) -->
         <div class="flex justify-center mb-10">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm text-center max-w-xs w-full hover:shadow-md hover:border-emerald-400 transition">
-                <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-900 flex items-center justify-center mx-auto mb-4 shadow-lg border-2 border-emerald-500 overflow-hidden">
+                <div class="w-28 h-36 rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-900 flex items-center justify-center mx-auto mb-4 shadow-lg border-2 border-emerald-500 overflow-hidden">
                     @if($headOfficial->image)
-                        <img src="{{ asset('storage/' . $headOfficial->image) }}" alt="{{ $headOfficial->name }}" class="w-full h-full object-cover object-top">
+                        <img src="{{ asset('storage/' . $headOfficial->image) }}" alt="{{ $headOfficial->name }}" class="w-full h-full object-cover object-center">
                     @else
                         <i class="fa-solid fa-user-tie text-4xl text-amber-300"></i>
                     @endif
@@ -210,9 +210,9 @@
             @forelse($otherOfficials as $off)
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm text-center hover:shadow-md hover:border-emerald-400 transition flex flex-col justify-between">
                     <div>
-                        <div class="w-20 h-20 rounded-2xl bg-emerald-100 flex items-center justify-center mx-auto mb-3 overflow-hidden shadow-sm border border-slate-100">
+                        <div class="w-24 h-32 rounded-2xl bg-emerald-100 flex items-center justify-center mx-auto mb-3 overflow-hidden shadow-sm border border-slate-100">
                             @if($off->image)
-                                <img src="{{ asset('storage/' . $off->image) }}" alt="{{ $off->name }}" class="w-full h-full object-cover object-top">
+                                <img src="{{ asset('storage/' . $off->image) }}" alt="{{ $off->name }}" class="w-full h-full object-cover object-center">
                             @else
                                 <i class="fa-solid fa-user text-2xl text-emerald-700"></i>
                             @endif
