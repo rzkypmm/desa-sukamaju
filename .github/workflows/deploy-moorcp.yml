@@ -41,6 +41,7 @@ jobs:
             **/public/storage
             **/public/hot
             **/public/.htaccess
+            **/app/Http/Middleware/SecurityHeaders.php
             **/public/images/**
             **/public/sounds/**
             **/public/favicon.*
